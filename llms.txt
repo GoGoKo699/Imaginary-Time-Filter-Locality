@@ -1,0 +1,25 @@
+# Imaginary-Time-Filter-Locality
+
+> Exact normalization of diagonal imaginary-time filters implemented by adaptive measured/reset local diagonal instruments, with a matching local-marginal LP dual construction.
+
+## Scientific material
+- [Overview](README.md)
+- [Scientific account](science/README.md)
+- [Model](science/model.md)
+- [Adaptive converse and construction](science/optimal-normalization.md)
+- [Frustration examples](science/frustration.md)
+- [Circuit implementations](science/implementation.md)
+- [Accuracy and scope](science/robustness.md)
+- [Related work](references/RELATED_WORK.md)
+- [Bibliography](references/references.bib)
+
+## Verification
+- [Instructions and coverage](verification/README.md)
+- [Executable finite checks](verification/verify_locality.py)
+
+## Education
+- [Learning route](learning/README.md)
+- [Anchor and worked example](learning/anchor-bridge.md)
+- [Thirty milestones](learning/MILESTONES.md)
+
+The theorem applies to exact filtering in the specified effective-support architecture, not arbitrary coherent quantum circuits or general approximate conditional-state preparation. The ground energy is supplied for the coherent optimal-normalization bypass. The classical sparse integrality gap is an inherited result.
