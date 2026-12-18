@@ -21,7 +21,7 @@ It is the *additive* local-consistency gap in the energy that becomes a multipli
 Let $`x_i\in\{0,1\}`$ for $`1\leq i\leq n`$, with $`n\geq 2`$, and let
 
 ```math
-h(x)=\frac1n\sum_{1\leq i<j\leq n}\mathbf{1}[x_i=x_j].
+h(x)=\frac1n\sum_{1\leq i\lt j\leq n}\mathbf{1}[x_i=x_j].
 ```
 
 Every pair prefers opposite values, so these positive interactions cannot all be minimized simultaneously when $`n>2`$. The factor $`1/n`$ makes the total energy extensive. If a string has $`a`$ ones, the number of equal pairs is $`\binom{a}{2}+\binom{n-a}{2}`$. This is minimized by an as-balanced-as-possible string, giving
