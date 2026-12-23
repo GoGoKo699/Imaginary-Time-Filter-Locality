@@ -64,6 +64,39 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1
           node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium
+      - name: Capture the opening content before scrolling
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          mkdir "$RUNNER_TEMP/openings"
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const { CAPTURE_REVISION, GITHUB_REPOSITORY, RUNNER_TEMP } = process.env;
+          (async () => {
+            const browser = await chromium.launch();
+            try {
+              for (const width of [760, 1440]) {
+                const context = await browser.newContext({viewport:{width,height:1200},colorScheme:'light'});
+                for (const path of ["learning/MILESTONES.md","science/robustness.md"]) {
+                  const page = await context.newPage();
+                  const url = 'https://github.com/'+GITHUB_REPOSITORY+'/blob/'+CAPTURE_REVISION+'/'+path;
+                  const response = await page.goto(url, {waitUntil:'load'});
+                  if (response.status()!==200 || page.url()!==url) throw Error(url);
+                  await page.locator('article.markdown-body').first().waitFor({state:'visible'});
+                  await page.evaluate(async () => { await document.fonts.ready; });
+                  await page.waitForTimeout(1500);
+                  const prefix = RUNNER_TEMP+'/openings/'+path.replace('/','-')+'-'+width;
+                  await page.screenshot({path:prefix+'-top.png'});
+                  await page.evaluate(() => window.scrollTo(0,190));
+                  await page.waitForTimeout(800);
+                  await page.screenshot({path:prefix+'-next.png'});
+                  console.log(url, width);
+                  await page.close();
+                }
+                await context.close();
+              }
+            } finally { await browser.close(); }
+          })().catch(e => { console.error(e); process.exitCode=1; });
+          JS
       - name: Representative probes at both prescribed widths
         run: |
           export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
@@ -100,6 +133,7 @@ jobs:
         with:
           name: hosted-math-${{ env.CAPTURE_REVISION }}-${{ github.run_attempt }}
           path: |
+            ${{ runner.temp }}/openings
             ${{ runner.temp }}/hosted-math
             ${{ runner.temp }}/hosted-math-first
             ${{ runner.temp }}/hosted-probe-readme
