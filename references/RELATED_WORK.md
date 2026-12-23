@@ -22,7 +22,13 @@ The distinction of this work is the optimal **heralded normalization of an exact
 
 - **Charikar, K. Makarychev and Y. Makarychev (2009), [Integrality Gaps for Sherali–Adams Relaxations](https://doi.org/10.1145/1536414.1536455)**, STOC 2009 ([author-hosted paper](https://konstantin.makarychev.net/pdf/sa-final.pdf)). Theorem 3.1 constructs consistent local distributions from suitable vector configurations; the MaxCut gap construction in Theorem 5.3 and its proof supplies the high-round sparse graph examples used here. The classical integrality gap is inherited. The additional conclusion is that the same gap controls the ratio of exact heralded success probabilities under the local effective-support restriction.
 
-Taken together, these references separate three established ingredients from the contribution here: local probabilistic filters and term grouping, unrestricted norm-one filtering, and classical local-marginal integrality gaps. The new result connects them via an exact adaptive-instrument optimum. The scope is deliberately exact: a general approximate-output trade-off and a comparison against unrestricted ground-state solvers are not established.
+## Uniform accuracy after postselection
+
+[Gavorová, *Notes on distinguishability of postselected computations* (2020)](https://arxiv.org/abs/2011.08487) treats distances between computations after normalizing successful outputs. We use half the trace norm and require a guarantee on every input. The filter-specific question is how much success can increase under that requirement when only the data retain quantum information.
+
+The [conditional accuracy proof](../science/conditional-accuracy.md) uses the classical degree bound from [Bonami (1970)](https://doi.org/10.5802/aif.357). We include the elementary fourth-moment argument. The new step combines two-string state tests, a signed representation of local moments and a bound on the discarded outcome mass. The result allows individual accepted leaves that vanish on some strings.
+
+Taken together, these references separate three established ingredients from the contribution here: local probabilistic filters and term grouping, unrestricted norm-one filtering, and classical local-marginal integrality gaps. The new result connects them via an exact adaptive-instrument optimum. For the scaled complete graph the improved success under uniform small conditional error is bounded above and below at fixed width. A general growing-width trade-off remains open.
 
 [Bibliography (BibTeX)](references.bib)
 

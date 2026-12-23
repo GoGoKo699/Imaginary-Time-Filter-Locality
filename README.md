@@ -26,6 +26,16 @@ c_{\max}=e^{2\beta E_k},
 
 The unrestricted benchmark is the norm-one contraction $`e^{\beta E_0}F_\beta`$. The ratio is independent of the input. A classical linear-programming dual gives an attaining sum of nonnegative local functions; a virtual probability mass formed from local expected logarithms upper-bounds **every** adaptive measured strategy in the architecture. In particular, recovering from intermediate outcomes or accepting many transcripts cannot improve the exact optimum.
 
+## Does a little error remove the penalty?
+
+**No, for the complete graph at fixed support width.** Suppose the normalized accepted state is within trace distance $`\varepsilon`$ of the target on every input. At fixed $`k\ge2`$ and fixed $`\beta>0`$, the best worst-input success ratio to the exact global filter is
+
+```math
+e^{-2\beta(E_0-E_k)}\bigl(1+\Theta_k(\varepsilon)\bigr)
+```
+
+for large systems and sufficiently small positive error. The loss stays exponential. Shortening the evolution slightly attains the order of the improvement. The [upper bound](science/conditional-accuracy.md) uses superpositions of two basis strings to control all accepted outcomes together, even when individual outcomes have zeros. It applies to all permutation-invariant energies and also to arbitrary nonnegatively weighted equal-bit penalties at width two.
+
 ## A concrete example
 
 Consider a triangle of unit-strength pair interactions, with energy equal to the number of equal-bit edges. The ground energy is one, but perfectly anticorrelated pair marginals with uniform single-bit marginals give $`E_2=0`$. All these local distributions agree on overlaps even though no joint bit string makes all three edges unequal. Thus the best exact two-bit measured protocol has success probability smaller than the unrestricted filter by the factor $`e^{-2\beta}`$, regardless of input.
@@ -41,6 +51,7 @@ The complete-graph family has an explicit formula at every support width. Bounde
 | [Optimal normalization](science/optimal-normalization.md) | Adaptive converse and matching construction |
 | [Frustration](science/frustration.md) | Complete-graph formula and sparse bounded-degree separation |
 | [Implementation](science/implementation.md) | Local flag circuits, coherent workspace bypass, reversible depth extension |
+| [Conditional accuracy](science/conditional-accuracy.md) | Uniform output error, singular outcomes and matching success gain |
 | [Accuracy and scope](science/robustness.md) | Relative-log error bound and limitations of the exact proof |
 | [Related work](references/RELATED_WORK.md) | Scientific attribution and differences from existing methods |
 | [Verification](verification/README.md) | Reproducible finite LP, probability, and circuit checks |
@@ -48,8 +59,8 @@ The complete-graph family has an explicit formula at every support width. Bounde
 
 ## Scope and open question
 
-Effective support is not the arity of elementary gates. The converse is not a lower bound on arbitrary coherent circuits, approximate conditional-state preparation, or the runtime of finding a ground state. In particular the exactness assumption cannot simply be removed: approximate accepted maps need not have rank-one Choi matrices, and individual accepted branches may have zeros. We prove a restricted branchwise relative-log magnitude bound; the uniform approximate-map frontier remains unresolved.
+The support cap applies to a complete measured step. A circuit can use elementary two-qubit gates while coherently accumulating a global energy and measuring just once. The bounds leave such circuits unrestricted.
 
-**Open question.** Does an exponential relative heralding penalty survive when exact equality of the accepted map is replaced by a uniformly accurate approximate filter, without imposing a branchwise relative-log promise?
+**Open question.** How much of the approximate success penalty survives when the support width grows with system size, or when accuracy is required only on a specified ensemble?
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).

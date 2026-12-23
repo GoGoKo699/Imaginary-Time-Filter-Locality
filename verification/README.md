@@ -5,9 +5,10 @@ From the repository root, run:
 ```bash
 python3 -m pip install -r verification/requirements.txt
 python3 verification/verify_locality.py
+python3 verification/check_accuracy.py
 ```
 
-The script needs Python 3.10 or newer, NumPy, and SciPy with the HiGHS linear-programming solver. The suite was run with NumPy 2.3.5 and SciPy 1.17.0. It does not use a quantum SDK or remote services. Randomized cases use a fixed seed.
+The main script needs Python 3.10 or newer, NumPy, and SciPy with the HiGHS linear-programming solver. The suite was run with NumPy 2.3.5 and SciPy 1.17.0. It does not use a quantum SDK or remote services. Randomized cases use a fixed seed.
 
 The suite checks:
 
@@ -20,6 +21,8 @@ The suite checks:
 - Twenty finite branchwise relative-log filters test the nonzero-transcript virtual-mass accounting and acceptance bound. Forty-eight symmetric polynomial cases test the fixed-width interpolation bound with rational arithmetic.
 - One hundred small reversible circuits test the effective support cap through exact truth tables.
 
-The expected final line is `All finite locality-filter checks passed.` Small floating-point tolerances apply to the numerical LP solutions and amplitude comparisons, not to rational complete-graph identities.
+The conditional accuracy tests in [check_accuracy.py](check_accuracy.py) independently reconstruct the balanced local moments from signed product laws. They compare the exact worst-case distortion against density matrices, evaluate every basis probability gain and check a successful map containing a singular outcome. They use an absolute tolerance of 2e-12 for floating-point comparisons and exact fractions for the moments. The final line reports the tested widths and cases.
+
+For the main suite the expected final line is `All finite locality-filter checks passed.` Small floating-point tolerances apply to the numerical LP solutions and amplitude comparisons, not to rational complete-graph identities.
 
 These checks are finite consistency and implementation tests. They do not prove the general adaptive-protocol converse, certify a scalable LP algorithm, test the asymptotic sparse-graph hierarchy gap, turn ideal rotations into exact discrete-gate implementations, or establish a result for approximate conditional output or arbitrary coherent circuits.
