@@ -9,12 +9,14 @@
 - [Adaptive converse and construction](science/optimal-normalization.md)
 - [Frustration examples](science/frustration.md)
 - [Circuit implementations](science/implementation.md)
+- [Conditional trace-distance stability and matching gain](science/conditional-accuracy.md)
 - [Accuracy and scope](science/robustness.md)
 - [Related work](references/RELATED_WORK.md)
 - [Bibliography](references/references.bib)
 
 ## Verification
 - [Instructions and coverage](verification/README.md)
+- [Conditional accuracy tests](verification/check_accuracy.py)
 - [Executable finite checks](verification/verify_locality.py)
 
 ## Education
@@ -22,4 +24,4 @@
 - [Anchor and worked example](learning/anchor-bridge.md)
 - [Thirty milestones](learning/MILESTONES.md)
 
-The theorem applies to exact filtering in the specified effective-support architecture, not arbitrary coherent quantum circuits or general approximate conditional-state preparation. The ground energy is supplied for the coherent optimal-normalization bypass. The classical sparse integrality gap is an inherited result.
+Within the measured diagonal architecture, uniform conditional accuracy preserves the exponential success loss on complete graphs at fixed width. The uniform theorem permits singular accepted histories. Growing width and approximate preparation from one input remain open. The ground energy is supplied for the coherent optimal-normalization bypass. The classical sparse integrality gap is an inherited result.

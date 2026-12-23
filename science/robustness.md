@@ -2,6 +2,8 @@
 
 The exact filtering theorem is a statement about a success map proportional to $`F_\beta\rho F_\beta`$, where $`F_\beta=e^{-\beta H}`$ and the diagonal Hamiltonian $`H`$ is specified by the finite real-valued energy function $`h`$ on the data bits. In particular, it is not a claim that any procedure that happens to produce a low-energy state must have small success probability. The distinction between exact filtering, relative amplitude approximation and approximate preparation matters here.
 
+For a guarantee on the **combined conditional output**, see [the uniform trace-distance theorem](conditional-accuracy.md). It controls general accepted leaves for several energy families. This page treats a separate promise on each leaf, allowing arbitrary phases.
+
 ## Why exactness is used
 
 Refine each accepted transcript into its local Kraus labels, and let its overall diagonal operator be $`K_b`$. For an exact success map
@@ -89,4 +91,4 @@ Combining with the relative-log bound, at fixed $`k\geq2`$, fixed $`\beta>0`$ an
 - The result is about *effective diagonal factor support* between measured/reset instrument steps, not the number of qubits touched by each native gate. A local-gate circuit that preserves coherent information while accumulating phase or energy can produce a diagonal factor with global effective support.
 - The target is filtering on all inputs, including unknown superpositions and their external reference correlations. A known full-support pure input has an exact consequence in this architecture, but a general state-specific preparation problem, classical sample generation, or a low-energy-state certificate is different.
 - The exact formulas assume ideal operations and arbitrary real filter angles. They are not fault-tolerant synthesis bounds. A separate error convention is needed to price approximation of angles, implemented instruments, or physical control noise.
-- The exact probability loss does not on its own establish an analogous loss for approximate normalized-state filtering or arbitrary coherent quantum algorithms. Resolving such models requires additional arguments and remains outside the present converse.
+- The [two-string argument](conditional-accuracy.md) recovers an exponential loss for small uniform conditional error on complete graphs at fixed width. A guarantee on just one approximate output remains outside that result.

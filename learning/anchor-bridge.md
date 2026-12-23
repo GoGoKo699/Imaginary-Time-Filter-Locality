@@ -1,4 +1,4 @@
-# From quantum operations to exact imaginary-time filtering
+# From quantum operations to imaginary-time filtering
 
 ## Educational anchor
 
@@ -11,6 +11,7 @@ John Watrous, *The Theory of Quantum Information*, Cambridge University Press (2
 | 2.1.1–2.1.3 | Registers, density operators, tensor factors, reductions, and reference-entangled inputs. |
 | 2.2.1–2.2.2 | Complete positivity, representations of maps by Kraus operators and Choi matrices. |
 | 2.3.1–2.3.2 | Measurement outcomes, probabilities, and the distinction between an outcome-selected state and an unconditional output. |
+| 3.1.1 | State discrimination and the change in probability of a measurement event under a trace-distance bound. |
 
 Watrous develops the general quantum-information framework. He does not derive this project's particular local-marginal normalization law. The diagonal imaginary-time task, finite linear program, adaptive log-weight argument, and graph applications are supplied in the linked science pages.
 
@@ -61,5 +62,11 @@ The [proof](../science/optimal-normalization.md) does more than compare a few de
 The [frustration applications](../science/frustration.md) show why such an expectation gap need not remain small as the number of bits grows. The [implementation account](../science/implementation.md) explains how measuring a flag only after a coherent energy computation changes the effective support of an outcome; it cannot be counted as another two-bit measured filter simply because its circuit consists of few-qubit gates.
 
 The [accuracy analysis](../science/robustness.md) also gives a qualified bound for uniformly small branchwise relative-log magnitude errors. This does not assert closeness of phases or apply to arbitrary approximate output states.
+
+## From exact filtering to an output test
+
+Pick two strings of different energies in the triangle, such as 000 and 001. Prepare input amplitudes proportional to $`e^{3\beta}`$ and $`e^\beta`$ respectively. The target multiplies each by the reciprocal factor, so a successful ideal output is the equal plus superposition. Measure first in the string basis on one trial, then in the plus/minus basis on a fresh trial. The ideal probabilities of 000 and minus are one half and zero. The second measurement detects phase and coherence errors invisible to the first.
+
+The [conditional proof](../science/conditional-accuracy.md) applies these tests to every pair and controls the combined error of the accepted leaves. At width two, try evaluating twice the uniform average of the triangle energy minus the average on 000 and 111. It gives $`2(3/2)-3=0`$, the same relaxed energy obtained from anticorrelated pairs. This signed combination of ordinary averages connects state accuracy to the virtual probabilities. The proof supplies the fourth-moment estimate needed to take logarithms safely.
 
 Continue to the [30-milestone map](MILESTONES.md), or consult the science pages for the full statements and proof assumptions.

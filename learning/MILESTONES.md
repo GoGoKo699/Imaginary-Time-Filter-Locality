@@ -194,13 +194,13 @@ The references to Watrous are to the [verified educational anchor and bridge](an
 - **Role and connection:** Separate universal map exactness from the strictly scoped known-input extension.
 - **Sources:** [optimal normalization](../science/optimal-normalization.md), [robustness and scope](../science/robustness.md).
 
-### M24 — Relative-log robustness versus approximate states
+### M24 — From output tests to a probability bound
 
-- **Central question:** What extra promise allows the probability converse to survive some approximate filters?
-- **Understanding target:** Distinguish a branchwise uniform multiplicative approximation of diagonal magnitudes from an approximate normalized output state. See how a logarithmic remainder adds a pseudoexpectation error to the virtual-mass identity, and why a bound on the norm of that functional controls the acceptance penalty without guaranteeing correct phases.
+- **Central question:** Can output accuracy control success when a branch has zeros?
+- **Understanding target:** Use an inverse-weighted pair of strings to bound the squared amplitude mismatch and its linear projection. Explain why a cylinder of zeros removes a leaf from the retained set. Derive the fair-bit fourth-moment estimate and sum the linear terms before taking absolute values. Compare this with the separate relative-log promise.
 - **Dependencies:** M19–M23.
 - **Role and connection:** Identify exactly which stability claim survives the relaxation of exactness and prepare its symmetric-graph application.
-- **Sources:** [robustness and scope](../science/robustness.md).
+- **Sources:** [conditional accuracy](../science/conditional-accuracy.md), [robustness and scope](../science/robustness.md).
 
 ### M25 — Frustration on three bits
 
@@ -210,13 +210,13 @@ The references to Watrous are to the [verified educational anchor and bridge](an
 - **Role and connection:** Interpret the abstract normalization theorem in a complete, small physical/computational example.
 - **Sources:** [anchor bridge](anchor-bridge.md), [frustration](../science/frustration.md).
 
-### M26 — Exact scaling on complete graphs
+### M26 — Success and accuracy on complete graphs
 
 - **Central question:** How does the support cap change the probability penalty on a complete antiferromagnetic graph?
-- **Understanding target:** Relate a balanced cut on a k-vertex clique to the maximum number of unequal pairs, use symmetry to build compatible marginals, and see how averaging over cliques certifies the matching relaxed minimum. Distinguish fixed-k exponential suppression from growing-k behavior at fixed positive imaginary time; explain why exchangeable marginals allow a size-independent bound on the relative-log correction at fixed k.
+- **Understanding target:** Relate a balanced cut on a k-vertex clique to the maximum number of unequal pairs, use symmetry to build compatible marginals, and see how averaging over cliques certifies the matching relaxed minimum. Distinguish fixed-k exponential suppression from growing-k behavior at fixed positive imaginary time; interpolate the exchangeable moments with product tests. Show how shortening the imaginary time attains a linear fractional gain in the trace tolerance.
 - **Dependencies:** M15, M16, M22, M24, M25.
 - **Role and connection:** Move from the triangle's mechanism to a family with an exact size-dependent formula.
-- **Sources:** [frustration](../science/frustration.md), [robustness and scope](../science/robustness.md).
+- **Sources:** [frustration](../science/frustration.md), [conditional accuracy](../science/conditional-accuracy.md), [robustness and scope](../science/robustness.md).
 
 ### M27 — Sparse graphs and polynomial support
 
@@ -240,12 +240,12 @@ The references to Watrous are to the [verified educational anchor and bridge](an
 - **Understanding target:** Pull an effective diagonal outcome back through a classical reversible circuit; bound its enlarged support by the backward light cone, and recognize that nonzero exact accepted leaves require the net basis permutation to return to the target basis.
 - **Dependencies:** M02, M07, M18, M19, M22, M28.
 - **Role and connection:** Show which broader circuits can still be brought under a modified support bound without pretending arbitrary quantum basis mixing is diagonal filtering.
-- **Sources:** [implementation](../science/implementation.md), [robustness and scope](../science/robustness.md).
+- **Sources:** [implementation](../science/implementation.md), [conditional accuracy](../science/conditional-accuracy.md), [robustness and scope](../science/robustness.md).
 
 ### M30 — Architectural frontier and scientific scope
 
-- **Central question:** What precisely has been determined about exact imaginary-time filtering, and what has not?
-- **Understanding target:** Integrate the optimal local normalization, exactness and support assumptions, classical frustration witnesses and coherent bypass; distinguish success probability from per-attempt cost, input preparation, minimum-energy computation, approximate filtering and end-to-end advantage. Explain why the branchwise relative-log stability bound does not extend the rank-one converse to arbitrary approximate outputs.
+- **Central question:** What precisely has been determined about exact and approximate imaginary-time filtering?
+- **Understanding target:** Integrate the optimal local normalization, exactness and support assumptions, classical frustration witnesses and coherent bypass; distinguish success probability from per-attempt cost, input preparation, minimum-energy computation, approximate filtering and end-to-end advantage. State the small-error and fixed-width limits of the conditional theorem. Identify the missing control for one specified input.
 - **Dependencies:** M12, M22–M29.
-- **Role and connection:** Complete the scientific story: an exact operational frontier generated by the interaction of classical marginal consistency and quantum measurement architecture.
+- **Role and connection:** Connect marginal consistency to the success cost of accurate quantum measurement.
 - **Sources:** [model](../science/model.md), [optimal normalization](../science/optimal-normalization.md), [frustration](../science/frustration.md), [implementation](../science/implementation.md), [robustness and scope](../science/robustness.md).
