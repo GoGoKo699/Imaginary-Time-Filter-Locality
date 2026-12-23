@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 45
     env:
       CAPTURE_REVISION: '7c8feaac5774867914cb2050f180c3045bac9e55'
-      PROOF_PAGE: 'science/conditional-accuracy.md'
+      PROOF_PAGE: 'learning/MILESTONES.md'
     steps:
       - name: Check out validation helper source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
